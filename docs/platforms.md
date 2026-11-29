@@ -30,9 +30,11 @@ keytool -genkeypair -storetype PKCS12 -keystore ../vault-release.p12 -storepass:
 
 ## iPhone / iPad
 
-1. 将 PWA 压缩包解压，把里面的所有文件放到你自己的 HTTPS 静态站点。也可从源码运行 `npm ci` 和 `npm run build`，上传 `dist/` 内的文件。可使用子目录，保留文件的相对位置。
-2. 在 iPhone 的 Safari 打开这个网址。点分享按钮，选择「添加到主屏幕」。如果系统显示「作为网页 App 打开」，开启它，再点「添加」。[Apple 使用手册](https://support.apple.com/zh-cn/guide/iphone/iphea86e5236/ios)
+1. 在 Safari 打开[网页版收藏柜](https://yuehezhong-lgtm.github.io/cyber-card-vault/)。
+2. 点分享按钮，选择「添加到主屏幕」。如果系统显示「作为网页 App 打开」，开启它，再点「添加」。[Apple 使用手册](https://support.apple.com/zh-cn/guide/iphone/iphea86e5236/ios)
 3. 从主屏幕打开一次，等展柜和卡面载入后即可离线使用。进入赏卡，点击「开启陀螺仪」时允许 Safari 访问运动与方向。拖动卡面也能观察所有材质。
+
+项目的 GitHub Pages 从 `gh-pages` 分支根目录发布。更新网页版时，将新版 PWA 压缩包里的文件放入该目录，保留 `.nojekyll` 并推送。自行部署也可以运行 `npm ci` 和 `npm run build`，把 `dist/` 里的文件上传到自己的 HTTPS 站点，保留相对路径。
 
 新版上传到相同网址后，再次联网打开即可更新离线缓存；收藏位于独立的 localStorage，以该网址为准。在旧版桌面文件中打开原来的 `dist/index.html`，页脚「迁移收藏」可以把原有记录复制到新设备。
 
@@ -40,6 +42,6 @@ keytool -genkeypair -storetype PKCS12 -keystore ../vault-release.p12 -storepass:
 
 - **Windows** bundles the site inside an x64 executable. Run the Windows command above after a web build. The app keeps a stable WebView2 profile across executable names and versions.
 - **Android** bundles all web assets under a local HTTPS origin inside the APK. The release needs no Internet permission. Build on Windows with JDK 17 and Android SDK Platform/Build Tools 34; supply your own keystore and `VAULT_STORE_PASS`. Preserve the same private signing key for future updates.
-- **iOS** uses a home-screen web app. Host the contents of the PWA archive or `dist/` on HTTPS. In Safari, use Share → Add to Home Screen, then open it once online. The service worker caches the cabinet for offline use. Deployment under a subdirectory is supported. [Apple iPhone User Guide](https://support.apple.com/guide/iphone/iphea86e5236/ios)
+- **iOS** supports a home-screen web app. Open the [live cabinet](https://yuehezhong-lgtm.github.io/cyber-card-vault/) in Safari, choose Share → Add to Home Screen and open it once online for offline play. To host your own copy, serve the PWA archive contents or `dist/` over HTTPS. [Apple iPhone User Guide](https://support.apple.com/guide/iphone/iphea86e5236/ios)
 - **Transfer a previous collection** using the cabinet footer of the original entry point. Paste its collection code into the new app, preview it and confirm. The clipboard transfer works without an account or cloud storage.
 

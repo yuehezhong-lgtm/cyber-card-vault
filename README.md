@@ -1,6 +1,6 @@
 # 赛博会员卡片收藏柜 · Cyber Card Vault
 
-[English](README.en.md) · 简体中文
+**[立即试玩](https://yuehezhong-lgtm.github.io/cyber-card-vault/)** · [English](README.en.md) · 简体中文
 
 一座能装进口袋、也能摆在电脑上的离线会员卡展柜。106 张应用卡按用途陈列。你可以把常用应用摆进六个展位，转动卡片看侧光雕纹，翻到背面核对订阅月费。
 
@@ -14,7 +14,7 @@
 | --- | --- |
 | Windows 10 / 11 x64 | 双击 Windows 免安装版 EXE。卡面与音效都随程序提供，窗口使用 Microsoft Edge WebView2 Runtime。 |
 | Android 9 及以上 | 将签名 APK 发到手机并安装，打开「赛博卡片收藏柜」。建议使用更新的 Android System WebView。首次启动也可离线。 |
-| iPhone / iPad | 将 PWA 发布包解压到你自己的 HTTPS 静态站点，在 Safari 打开网址，点「分享 → 添加到主屏幕」。首次联网加载后可离线赏卡。 |
+| iPhone / iPad | 点「立即试玩」即可打开收藏柜。想把它放到桌面，用 Safari 打开，点「分享 → 添加到主屏幕」。首次联网加载后可离线赏卡。 |
 
 两台设备各自保存收藏。在原设备的展柜页脚点 **迁移收藏 → 导出 → 复制收藏码**，在新设备粘贴，点 **预览导入 → 确认替换并导入**。会一起迁移展位、档位、卡面属性、币种及实付记录。语言和音量由每台设备单独记忆。
 

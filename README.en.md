@@ -1,6 +1,6 @@
 # Cyber Card Vault
 
-English · [简体中文](README.md)
+**[Play now](https://yuehezhong-lgtm.github.io/cyber-card-vault/)** · English · [简体中文](README.md)
 
 A desktop and pocket-sized cabinet for the apps you use. Choose from **106 collectible membership cards**, light them up and arrange six favorites on your shelves. Tilt a card to reveal its hidden engraving or flip it to read its monthly statement. The collection and its art are stored locally.
 
@@ -14,7 +14,7 @@ A desktop and pocket-sized cabinet for the apps you use. Choose from **106 colle
 | --- | --- |
 | Windows 10/11 x64 | Open the portable EXE. It bundles the cabinet and uses the Microsoft Edge WebView2 Runtime. |
 | Android 9 or later | Install the signed APK and open Cyber Card Vault. A recent Android System WebView is recommended. The first launch works offline. |
-| iPhone or iPad | Extract the PWA bundle to your own HTTPS static host. In Safari, choose Share → Add to Home Screen. Open it once online for offline use. |
+| iPhone or iPad | Choose **Play now** to open the cabinet. To keep it on your Home Screen, open the link in Safari and choose Share → Add to Home Screen. Open it once online for offline use. |
 
 To move your cards, select **Transfer collection → Export → Copy collection code** in the cabinet footer. On the new device, paste the code under **Import**, preview the collection and confirm replacement. Tiers, attributes, slots, currency and actual fees travel together. Each device keeps its own language and volume settings.
 
