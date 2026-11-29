@@ -1,0 +1,1226 @@
+/* All sizes inside a face are relative to that card's width. */
+.card-scene {
+  width: 100%;
+  aspect-ratio: 5/7;
+  position: relative;
+  perspective: 920px;
+  container-type: inline-size;
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.card-scene.interactive {
+  touch-action: none;
+}
+.card-pose,
+.card-rotor {
+  position: absolute;
+  inset: 0;
+  border-radius: 5.3% / 3.8%;
+  transform-style: preserve-3d;
+}
+.card-pose {
+  --rx: 0deg;
+  --ry: 0deg;
+  --lx: 48%;
+  --ly: 40%;
+  --shift: 0px;
+  --latent-ink: 0;
+  --opt-x: 0px;
+  --opt-y: 0px;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+}
+.card-scene {
+  --half-edge: 0.42cqw;
+}
+.card-scene.thick-glass {
+  --half-edge: 0.95cqw;
+}
+.card-rotor {
+  transform: rotateY(0deg);
+  transition: transform 0.72s cubic-bezier(0.43, 0, 0.24, 1);
+}
+.card-rotor[data-side='back'] {
+  transform: rotateY(180deg);
+}
+.front-face {
+  transform: translateZ(var(--half-edge));
+}
+.back-face {
+  transform: rotateY(180deg) translateZ(var(--half-edge));
+}
+.card-body,
+.card-body > * {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.card-body {
+  --ink: #242623;
+  --foil-edge: #dae0df;
+  /* Neutral casting and ink on plated stock. Optical foils override these pigments. */
+  --relief-light: #efeee7;
+  --relief-mid: #aeb2ae;
+  --relief-shadow: #5b6463;
+  --enamel-glint: #afb8b6;
+  --enamel-mid: #586563;
+  --enamel-dark: #242c30;
+  position: absolute;
+  inset: 0;
+  border-radius: 5.3% / 3.8%;
+  color: var(--ink);
+  transform-style: preserve-3d;
+
+  box-shadow:
+    1px 1px 0 #c0c4c1,
+    2px 2px 0 #696962,
+    3px 3px 0 #44453f,
+    4px 5px 4px #0006,
+    8px 15px 24px #0007;
+  font-family: Arial, 'Microsoft YaHei', sans-serif;
+  text-align: left;
+}
+.material-base,
+.material-etch,
+.material-flare,
+.material-sparkle,
+.edition-frame,
+.card-engraved-border {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.material-base {
+  border: 1px solid var(--foil-edge);
+  box-shadow:
+    inset 0 0 0 1px #fff6,
+    inset 0 0 7px #262b263b;
+}
+.mat-silver .material-base {
+  background: linear-gradient(
+    119deg,
+    #d4d5cd 0%,
+    #b7b9b2 13%,
+    #edeee6 34%,
+    #c8ccc6 51%,
+    #a2a9a5 69%,
+    #e1e4db 93%,
+    #b9beb7
+  );
+}
+.mat-silver .material-etch {
+  opacity: 0.61;
+  background: repeating-linear-gradient(
+    1deg,
+    transparent 0px,
+    #fff4 0.45px,
+    #464b4130 0.85px,
+    transparent 1.65px
+  );
+}
+.mat-silver .material-flare {
+  background: linear-gradient(
+    111deg,
+    transparent 21%,
+    #fff9 40%,
+    transparent 53%,
+    #6b777235 78%,
+    transparent
+  );
+  background-size: 175% 100%;
+  background-position: var(--lx) var(--ly);
+  mix-blend-mode: soft-light;
+}
+
+/* Both platings use the brushed-metal surface and its tracked highlight. */
+.front-face.finish-gold {
+  --relief-light: #fff1c8;
+  --relief-mid: #c4a76c;
+  --relief-shadow: #78603c;
+  --enamel-glint: #d8c092;
+  --enamel-mid: #786648;
+  --enamel-dark: #352e22;
+  --ink: #41311d;
+  --foil-edge: #e6cd90;
+  box-shadow:
+    1px 1px 0 #f5dca6,
+    2px 2px 0 #a5864f,
+    3px 3px 0 #79603b,
+    4px 6px 6px #0005,
+    8px 15px 24px #0007;
+}
+.front-face.finish-gold .material-base {
+  background: linear-gradient(
+    118deg,
+    #b49258 -5%,
+    #d6bd84 13%,
+    #f4e4b8 30%,
+    #dec995 43%,
+    #bd9c5f 63%,
+    #d9bf82 79%,
+    #f1dda8 94%,
+    #b99a61
+  );
+  box-shadow:
+    inset 0 0 0 0.39cqw #fff3ca91,
+    inset -0.25cqw -0.36cqw 0.6cqw #7d603750;
+}
+.finish-gold .material-etch {
+  opacity: 0.41;
+}
+.finish-gold .material-flare {
+  mix-blend-mode: screen;
+  opacity: 0.72;
+}
+.front-face:is(.mat-holo, .mat-prismatic, .mat-crystal) {
+  --relief-light: color-mix(in srgb, var(--theme) 17%, #f6f8ef);
+  --relief-mid: color-mix(in srgb, var(--theme) 34%, #a1a8ac);
+  --relief-shadow: color-mix(in srgb, var(--theme) 26%, #414b55);
+  --enamel-glint: color-mix(in srgb, var(--theme) 60%, #e3f3e7);
+  --enamel-mid: color-mix(in srgb, var(--theme) 60%, #39434c);
+  --enamel-dark: color-mix(in srgb, var(--theme) 15%, #111825);
+}
+.mat-holo {
+  --ink: color-mix(in srgb, var(--theme) 18%, #d4efed);
+  --foil-edge: color-mix(in srgb, var(--theme) 40%, #86aab8);
+}
+.mat-holo .material-base {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--theme) 11%, #0a121c),
+    color-mix(in srgb, var(--theme) 32%, #344151) 44%,
+    #101b2b 65%,
+    color-mix(in srgb, var(--theme) 23%, #1c2834)
+  );
+}
+.mat-holo .material-etch {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='30' viewBox='0 0 26 30'%3E%3Cpath d='m0 7.5 13-7.5 13 7.5v15l-13 7.5-13-7.5ZM0 7.5l13 7.5 13-7.5M13 15v15m-8-20 8-5 8 5v10l-8 5-8-5Z' stroke='%239ac8c9' opacity='.46' stroke-width='.52' fill='none'/%3E%3C/svg%3E");
+  background-size: 6.4cqw 7.38cqw;
+  opacity: 0.57;
+}
+.mat-holo .material-flare {
+  background: linear-gradient(
+    118deg,
+    transparent 22%,
+    color-mix(in srgb, var(--theme) 36%, #28668077) 35%,
+    #8593bf9c 42%,
+    color-mix(in srgb, var(--theme) 24%, #b8fff9a6) 45%,
+    #285ba35c 50%,
+    transparent 62%
+  );
+  background-size: 220% 130%;
+  background-position: var(--lx) var(--ly);
+  mix-blend-mode: color-dodge;
+}
+.mat-prismatic {
+  --ink: #203039;
+  --foil-edge: #d4eae5;
+}
+.mat-prismatic .material-base {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--theme) 22%, #cfdbce),
+    color-mix(in srgb, var(--theme) 31%, #b7b7c7) 36%,
+    #9792a6 57%,
+    color-mix(in srgb, var(--theme) 28%, #ced0c1) 75%,
+    #ada0ae
+  );
+}
+.mat-prismatic .material-flare {
+  background: conic-gradient(
+    from 25deg at var(--lx) var(--ly),
+    color-mix(in srgb, var(--theme) 35%, #9bc1bc70),
+    #e6c4ab99,
+    #bba8d4cc,
+    color-mix(in srgb, var(--theme) 27%, #a4b5d1a6),
+    #b5d6c6cc,
+    #dfc5a8aa,
+    #b5aaca99,
+    color-mix(in srgb, var(--theme) 35%, #9bc1bc70)
+  );
+}
+.mat-prismatic .material-etch {
+  background: repeating-linear-gradient(126deg, transparent 0 3px, #55446a1a 3.5px 4px);
+}
+.mat-prismatic .material-sparkle {
+  background-image:
+    radial-gradient(ellipse at 33% 27%, #fff 0 0.55px, transparent 1px),
+    radial-gradient(ellipse at 63% 48%, #fff 0 0.7px, transparent 1.2px),
+    radial-gradient(ellipse at 73% 88%, #fff 0 0.5px, transparent 1px);
+  background-size:
+    11px 13px,
+    23px 29px,
+    17px 19px;
+  background-position: var(--shift) 0;
+  mask-image: radial-gradient(ellipse at var(--lx) var(--ly), black 12%, #0004 60%, #0009);
+}
+
+.mat-crystal {
+  --ink: #edf7fa;
+  --foil-edge: #bfe5f2;
+  box-shadow:
+    -0.38cqw -0.14cqw 0.12cqw #cdffff,
+    0.38cqw 0.17cqw 0.12cqw #b5a6ff,
+    0.62cqw 0.43cqw 0.18cqw #42718e,
+    0.85cqw 0.65cqw 0.15cqw #839da8,
+    1.2cqw 1.5cqw 2cqw #07131e80,
+    2cqw 5cqw 7cqw #01050a80;
+}
+.mat-crystal .material-base {
+  background:
+    radial-gradient(
+      ellipse at 96% 5%,
+      color-mix(in srgb, var(--theme) 23%, #7d75be52),
+      transparent 55%
+    ),
+    linear-gradient(
+      155deg,
+      #c1e3f054 -12%,
+      color-mix(in srgb, var(--theme) 21%, #47718b88) 21%,
+      color-mix(in srgb, var(--theme) 16%, #19344ab8) 44%,
+      #10222dcc 68%,
+      color-mix(in srgb, var(--theme) 18%, #15354eaa) 87%,
+      #87c2c785 110%
+    );
+  backdrop-filter: blur(5px) saturate(1.35);
+  box-shadow:
+    inset 0.5cqw 0.32cqw 0.23cqw #ecfcffb0,
+    inset -0.38cqw -0.51cqw 0.26cqw #92d9ff8c,
+    inset 0.15cqw -0.95cqw 0.44cqw #d3a6f29c,
+    inset 0 0 5cqw #bfe8ff40;
+}
+.mat-crystal .material-etch {
+  inset: 1.15%;
+  border: 0.21cqw solid #e2f6ff48;
+  background: linear-gradient(116deg, #b5f7fe52, transparent 5% 95%, #bacdf758);
+  box-shadow:
+    inset 0.45cqw 0.15cqw 0.3cqw #baffec55,
+    inset -0.4cqw 0.17cqw 0.55cqw #b9a9ff66;
+}
+.crystal-optics {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+.crystal-light-field {
+  transform: translate(var(--opt-x), var(--opt-y));
+}
+.mat-crystal .material-flare {
+  background:
+    radial-gradient(
+      ellipse 30% 6% at var(--lx) calc(var(--ly) - 33%),
+      #f6ffff78 0%,
+      #9cbaff28 38%,
+      transparent 100%
+    ),
+    linear-gradient(
+      119deg,
+      transparent 15%,
+      #e4f5ff17 28%,
+      transparent 42%,
+      transparent 83%,
+      #a7c9e72e 89%,
+      transparent 97%
+    );
+  background-size:
+    100% 100%,
+    145% 100%;
+  background-position:
+    0 0,
+    var(--lx) var(--ly);
+  mix-blend-mode: screen;
+}
+.mat-crystal .card-top,
+.mat-crystal .card-lettering,
+.mat-crystal .card-foot {
+  text-shadow: 0 0.3cqw 1cqw #102032b3;
+}
+.mat-crystal .card-engraved-border {
+  opacity: 0.19;
+  inset: 2.5% 3.4%;
+}
+.mat-crystal .card-engraved-border:after {
+  display: none;
+}
+.mat-crystal .coin-layer,
+.mat-crystal .knot-layer {
+  top: 40%;
+}
+.mat-crystal .coin-layer {
+  opacity: 0.45;
+  width: 75%;
+}
+.has-aura .material-sparkle {
+  background:
+    radial-gradient(ellipse 53% 42% at calc(var(--lx) - 21%) 28%, #7b4ff387, transparent),
+    radial-gradient(ellipse 57% 35% at 95% 69%, #34dacc72, transparent),
+    radial-gradient(ellipse 63% 34% at 12% 92%, #d78ba672, transparent),
+    linear-gradient(153deg, transparent 61%, #f7c68c3b 68%, #8180e636 72%, transparent 84%);
+  mix-blend-mode: screen;
+}
+.has-aura .material-base {
+  background: linear-gradient(
+    144deg,
+    #607f898a,
+    #251647b0 30%,
+    #132536db 57%,
+    #24445cad 75%,
+    #53415bb5
+  );
+}
+.card-edge {
+  position: absolute;
+  width: calc(2 * var(--half-edge));
+  top: 3.8%;
+  bottom: 3.8%;
+  transform: translateX(-50%) rotateY(90deg);
+  background: linear-gradient(90deg, #787e77, #ced0c7 35%, #858d89 75%, #555c5a);
+}
+.thick-glass .card-edge {
+  background: linear-gradient(90deg, #617d94, #daeeff 19%, #62d9e3 38%, #6755ac 72%, #a9d9e7);
+}
+.edge-left {
+  left: 0;
+}
+.edge-right {
+  left: 100%;
+}
+.card-engraved-border {
+  inset: 2.1% 3%;
+  border: 1px solid currentColor;
+  opacity: 0.36;
+  border-radius: 3% / 2%;
+}
+.card-engraved-border:after {
+  content: '';
+  position: absolute;
+  inset: 1.1%;
+  border: 1px solid currentColor;
+  opacity: 0.5;
+  border-radius: inherit;
+}
+.card-top,
+.card-foot,
+.card-lettering div,
+.card-lettering small,
+.edition-tab,
+.verify-seal {
+  font-family: 'Courier New', monospace;
+}
+.card-top {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 6.7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 3.25cqw;
+  letter-spacing: 0.11em;
+}
+.card-top b {
+  font-family: Arial, sans-serif;
+  font-size: 4.5cqw;
+  letter-spacing: 0.12em;
+  font-weight: 750;
+}
+.coin-layer,
+.knot-layer {
+  position: absolute;
+  left: 50%;
+  top: 42.5%;
+  translate: -50% -50%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+.coin-layer {
+  width: 82%;
+  opacity: 0.74;
+}
+.rosette,
+.knot-layer img {
+  width: 100%;
+  height: 100%;
+}
+.knot-layer {
+  width: 61%;
+  filter: drop-shadow(0.45cqw 0.9cqw 0.55cqw #2228);
+}
+.mat-holo .knot-layer {
+  filter: sepia(0.45) saturate(1.8) hue-rotate(138deg) drop-shadow(0 2px 2px #0007);
+}
+.mat-prismatic .knot-layer {
+  filter: sepia(0.26) hue-rotate(260deg) drop-shadow(0 2px 2px #45364677);
+}
+.card-lettering {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 15.8%;
+}
+.card-lettering small {
+  display: block;
+  font-weight: 700;
+  font-size: 2.85cqw;
+  letter-spacing: 0.19em;
+}
+.card-lettering strong {
+  display: block;
+  margin: 0.2cqw 0 2.2cqw;
+  font-size: 13.2cqw;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  font-weight: 650;
+}
+.card-lettering div,
+.card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.card-lettering div {
+  font-size: 3cqw;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+}
+.card-foot {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 6.1%;
+  padding-top: 2.6%;
+  border-top: 0.5px solid currentColor;
+  font-size: 2.65cqw;
+  letter-spacing: 0.08em;
+}
+.barcode {
+  width: 20%;
+  height: 2.8cqw;
+  background: repeating-linear-gradient(
+    90deg,
+    currentColor 0 1px,
+    transparent 1px 2px,
+    currentColor 2px 4px,
+    transparent 4px 6px
+  );
+}
+.mat-crystal .depth-etch {
+  transform: translateZ(4px);
+}
+.mat-crystal .depth-symbol {
+  transform: translateZ(19px);
+}
+.mat-crystal .depth-text {
+  transform: translateZ(11px);
+}
+.edition-frame {
+  border: 2px solid #c6dcef;
+  inset: 1.25%;
+  box-shadow:
+    0 0 0 1px #a4a5d6,
+    inset 0 0 0 1px #f8ebc4;
+}
+.edition-tab,
+.verify-seal {
+  position: absolute;
+  z-index: 2;
+  font-weight: bold;
+}
+.edition-tab {
+  left: 50%;
+  top: 0;
+  translate: -50% 0;
+  color: #15242f;
+  background: linear-gradient(120deg, #b2d4e7, #fff2d4, #bbaedb);
+  padding: 0.6cqw 4cqw;
+  border-radius: 0 0 1.5cqw 1.5cqw;
+  font-size: 3.3cqw;
+  letter-spacing: 0.09em;
+}
+.verify-seal {
+  right: 8%;
+  top: 12.4%;
+  padding: 0.85cqw 1.3cqw;
+  transform: rotate(-7deg) translateZ(7px);
+  border: 0.7px solid #47645c;
+  color: #354d49;
+  background: linear-gradient(120deg, #a4c9b5, #eee8cb, #bdb7d2, #c7d9cc);
+  font-size: 2.8cqw;
+  line-height: 1;
+  border-radius: 2px;
+}
+.front-face:is(.mat-holo, .mat-prismatic, .mat-crystal) .material-base::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(ellipse at var(--lx) var(--ly), var(--theme), transparent 74%);
+  opacity: 0.25;
+  mix-blend-mode: soft-light;
+}
+.mat-crystal .knot-layer {
+  filter: drop-shadow(0.22cqw -0.12cqw 0.08cqw #b0fff09c)
+    drop-shadow(-0.12cqw 0.18cqw 0.09cqw #9989e599) drop-shadow(0 0.9cqw 1.3cqw #061c3599);
+}
+.print-tint {
+  position: absolute;
+  inset: 0.6%;
+  border-radius: inherit;
+  background: linear-gradient(138deg, transparent 10%, var(--theme) 48%, transparent 84%);
+  opacity: 0.31;
+  mix-blend-mode: soft-light;
+}
+/* Printed foil editions have a directional diffraction strip over the base foil. */
+.mat-prismatic .print-tint {
+  opacity: 0.89;
+  mix-blend-mode: normal;
+  background: linear-gradient(
+    116deg,
+    transparent 18%,
+    #4865a926 29%,
+    #6bc7dc59 37%,
+    color-mix(in srgb, var(--theme) 35%, #8cdbbd70) 41%,
+    #efdbb780 46%,
+    #ecab9c67 49%,
+    #b082ca70 54%,
+    #7ba7dc65 60%,
+    transparent 74%
+  );
+  background-size: 172% 120%;
+  background-position: var(--lx) var(--ly);
+}
+.mat-prismatic .print-tint::after {
+  content: '';
+  position: absolute;
+  inset: 1%;
+  border-radius: inherit;
+  background: repeating-linear-gradient(
+    31deg,
+    transparent 0 4px,
+    #f4f6dd4a 4.5px,
+    transparent 5px 9px
+  );
+  mask-image: radial-gradient(ellipse 39% 74% at var(--lx) var(--ly), #000c, transparent 87%);
+}
+.print-plate {
+  position: absolute;
+  width: 85%;
+  left: 7.5%;
+  top: 16%;
+  color: #344140;
+}
+.print-plate svg {
+  width: 100%;
+  filter: drop-shadow(0 0.45cqw 0.25cqw #0b171b22);
+}
+
+.edition-plate {
+  width: 80%;
+  left: 10%;
+  top: 16.5%;
+  color: var(--ink);
+}
+.rose-engraving {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.mat-silver {
+  --tv-bright: #f3f2e9;
+  --tv-mid: #acafab;
+  --tv-shade: #686e6b;
+  --tv-phosphor: #f0d3df;
+}
+.mat-holo {
+  --tv-bright: #cff7f8;
+  --tv-mid: #729ba7;
+  --tv-shade: #365068;
+  --tv-phosphor: #aefff3;
+}
+.mat-prismatic {
+  --tv-bright: #e5edee;
+  --tv-mid: #a7a0c3;
+  --tv-shade: #645b78;
+  --tv-phosphor: #f4c6e8;
+}
+.finish-gold {
+  --tv-bright: #fff0c5;
+  --tv-mid: #d3b77b;
+  --tv-shade: #806c46;
+  --tv-phosphor: #f6dec0;
+}
+.vinyl-reflection {
+  transform: translate(var(--opt-x), var(--opt-y));
+}
+.back-face {
+  --ink: #f2ede3;
+  color: var(--ink);
+  border: 0.45cqw solid #a6a9a0;
+  box-shadow:
+    inset 0 0 0 0.55cqw #9fa29850,
+    0.8cqw 1cqw 1.2cqw #08090970;
+  background: linear-gradient(133deg, #424641, #242925 48%, #232724 70%, #42443a);
+}
+.back-holo {
+  background: linear-gradient(
+    133deg,
+    color-mix(in srgb, var(--theme) 32%, #2e4554),
+    #172630 50%,
+    color-mix(in srgb, var(--theme) 24%, #273444)
+  );
+}
+.back-prismatic {
+  background: linear-gradient(
+    129deg,
+    color-mix(in srgb, var(--theme) 28%, #635b6a),
+    #343847 45%,
+    color-mix(in srgb, var(--theme) 27%, #47515b) 80%,
+    #887c71
+  );
+}
+.back-crystal {
+  border-color: #b7d5e7;
+  background: linear-gradient(
+    148deg,
+    color-mix(in srgb, var(--theme) 31%, #566d83) 0%,
+    #24364a 24%,
+    #112838 59%,
+    color-mix(in srgb, var(--theme) 17%, #1f3346) 87%,
+    #57657c
+  );
+  box-shadow:
+    inset 0.65cqw 0.3cqw 0.4cqw #defff29a,
+    inset -0.55cqw -0.25cqw 0.45cqw #b69cf38c;
+}
+
+.back-face.finish-gold {
+  border-color: #bba478;
+  background: linear-gradient(138deg, #6c6048, #3e382c 41%, #322f24 68%, #554b35);
+}
+.back-coating {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  isolation: isolate;
+  /* Keep the type on the left readable; the right shoulder catches a stronger reflection. */
+  mask-image: linear-gradient(112deg, #0009 2%, #000a 40%, #000 90%);
+}
+.card-rotor[data-side='back'] .back-coating::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 34%,
+    #f9f1cc33 46%,
+    #e8f6ff74 50%,
+    #cde9fa22 54%,
+    transparent 66%
+  );
+  animation: turn-reflection 0.76s ease-out both;
+}
+@keyframes turn-reflection {
+  0%,
+  30% {
+    opacity: 0;
+    transform: translateX(-65%);
+  }
+  59% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(72%);
+  }
+}
+.back-coating .material-etch {
+  opacity: 0.23;
+}
+.back-coating .material-sparkle {
+  opacity: 0.58;
+}
+.back-coating.mat-prismatic .material-flare {
+  opacity: 0.53;
+}
+.back-coating.mat-crystal {
+  box-shadow: none;
+}
+.back-coating .crystal-optics {
+  opacity: 0.75;
+  mask-image: linear-gradient(132deg, #000a, black 45%, #0007);
+}
+.back-specular {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  --back-light: 215, 231, 227;
+  background:
+    radial-gradient(
+      ellipse 45% 38% at var(--lx) var(--ly),
+      rgba(var(--back-light), 0.19),
+      transparent 92%
+    ),
+    linear-gradient(
+      118deg,
+      transparent 24%,
+      rgba(var(--back-light), 0.04) 38%,
+      rgba(var(--back-light), 0.26) 44%,
+      rgba(var(--back-light), 0.06) 49%,
+      rgba(var(--back-light), 0.14) 50%,
+      transparent 60%
+    );
+  background-size:
+    100% 100%,
+    205% 145%;
+  background-position:
+    0 0,
+    var(--lx) var(--ly);
+  mix-blend-mode: screen;
+}
+.finish-gold .back-specular {
+  --back-light: 255, 216, 139;
+}
+.back-holo .back-specular {
+  --back-light: 157, 229, 254;
+}
+.back-prismatic .back-specular {
+  --back-light: 236, 207, 245;
+}
+.back-crystal .back-specular {
+  --back-light: 198, 231, 255;
+}
+.back-coating:is(.mat-holo, .mat-prismatic, .mat-crystal) .back-specular {
+  background-image:
+    radial-gradient(
+      ellipse 52% 43% at var(--lx) var(--ly),
+      color-mix(in srgb, var(--theme) 24%, transparent),
+      transparent 90%
+    ),
+    linear-gradient(
+      118deg,
+      transparent 25%,
+      rgba(var(--back-light), 0.06) 37%,
+      color-mix(in srgb, var(--theme) 32%, transparent) 43%,
+      rgba(var(--back-light), 0.28) 45%,
+      transparent 56%
+    );
+}
+.latent-ink {
+  opacity: var(--latent-ink, 0);
+  pointer-events: none;
+}
+.mounted-card:focus-visible .latent-ink {
+  opacity: 1;
+}
+.level-frame {
+  --rank-bright: #e1e4dc;
+  --rank-mid: #b4b9b3;
+  --rank-edge: #a6afa5;
+  --rank-ink: #303934;
+}
+.level-frame.finish-gold {
+  --rank-bright: #ffebbc;
+  --rank-mid: #c9aa6c;
+  --rank-edge: #9f8150;
+  --rank-ink: #42321d;
+}
+.level-frame:is(.mat-holo, .back-holo) {
+  --rank-bright: #d0f4f2;
+  --rank-mid: #96b7c8;
+  --rank-edge: #729bb0;
+  --rank-ink: #293a45;
+}
+.level-frame:is(.mat-prismatic, .back-prismatic) {
+  --rank-bright: #f1dfd1;
+  --rank-mid: #c4bfdc;
+  --rank-edge: #91acb9;
+  --rank-ink: #3e374a;
+}
+.level-frame .edition-frame {
+  inset: 1.1%;
+  border: 0.32cqw solid var(--rank-edge);
+  box-shadow:
+    inset 0 0.18cqw 0 #ffefd693,
+    0 0.18cqw 0 #322e224d;
+}
+.level-tab {
+  top: 0.5%;
+  min-width: 24%;
+  padding: 0.7cqw 3.6cqw 0.8cqw;
+  text-align: center;
+  font-size: 3.85cqw;
+  line-height: 1.12;
+  letter-spacing: 0.07em;
+  color: var(--rank-ink);
+  border: 0.25cqw solid var(--rank-edge);
+  border-top: 0;
+  border-radius: 0 0 1.45cqw 1.45cqw;
+  background: linear-gradient(
+    116deg,
+    var(--rank-mid),
+    var(--rank-bright) 36%,
+    var(--rank-bright) 60%,
+    var(--rank-mid)
+  );
+  box-shadow:
+    0 0.3cqw 0.35cqw #12150e55,
+    inset 0 -0.22cqw 0 #fff2d46b;
+}
+.level-tab::before,
+.level-tab::after {
+  content: '';
+  position: absolute;
+  top: 45%;
+  width: 0.8cqw;
+  height: 0.8cqw;
+  border-radius: 50%;
+  background: var(--rank-edge);
+  box-shadow: 0 0.2cqw 0 #fff7d9;
+}
+.level-tab::before {
+  left: 1.65cqw;
+}
+.level-tab::after {
+  right: 1.65cqw;
+}
+.statement {
+  position: absolute;
+  inset: 3%;
+  border: 1px solid #eeeee32b;
+  border-radius: 2.7% / 2%;
+  padding: 6% 5%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: inherit;
+}
+.statement-head,
+.statement-head > span,
+.statement-value > span,
+.statement-base {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.statement-head {
+  font-family: Consolas, monospace;
+  font-size: 3.6cqw;
+  letter-spacing: 0.1em;
+}
+.statement-head > span {
+  gap: 1.8cqw;
+  font-weight: 700;
+}
+.statement-head svg {
+  width: 5.5cqw;
+  height: 6cqw;
+  color: #dfd2ab;
+}
+.statement-head small {
+  font-size: 2.9cqw;
+  color: #e1e2d5;
+}
+.statement-account small,
+.statement-value i,
+.statement-base b {
+  font-family: Consolas, monospace;
+}
+.statement-account small {
+  display: block;
+  color: #d1c7aa;
+  letter-spacing: 0.12em;
+  font-size: 2.8cqw;
+}
+.statement-account h3 {
+  font-size: 10.8cqw;
+  letter-spacing: -0.055em;
+  line-height: 1.14;
+  font-weight: 620;
+  margin: 0.6cqw 0;
+}
+.statement-account > span {
+  color: #e4e3db;
+  font-size: 4.1cqw;
+}
+.statement-value {
+  padding-top: 3cqw;
+  border-top: 1px solid #eef0e433;
+}
+.statement-value > span {
+  color: #d4d9d2;
+  font-size: 4.1cqw;
+}
+.statement-value i {
+  font-style: normal;
+  letter-spacing: 0.12em;
+  font-size: 3.1cqw;
+}
+.statement-value strong {
+  display: flex;
+  align-items: baseline;
+  gap: 2cqw;
+  font:
+    600 12.4cqw/1.25 'Segoe UI',
+    sans-serif;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+.statement-value strong small {
+  font: 450 3.4cqw/1 sans-serif;
+  letter-spacing: 0;
+  color: #d0d2cd;
+}
+.statement-value.converted strong {
+  font-size: 9.5cqw;
+}
+.statement-base {
+  position: relative;
+  padding-top: 3cqw;
+  border-top: 1px solid #eee8d63b;
+  font-size: 3cqw;
+  gap: 1cqw;
+}
+.statement-base b {
+  font-weight: 500;
+  font-size: 3.3cqw;
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-rotor {
+    transition: none;
+  }
+}
+/* Optical foil on a dark lacquered base retains directional color on both faces. */
+.front-face.ground-obsidian {
+  --ink: color-mix(in srgb, var(--theme) 20%, #fbf5de);
+  --foil-edge: color-mix(in srgb, var(--theme) 42%, #9ca197);
+}
+.front-face.ground-obsidian .material-base {
+  background:
+    radial-gradient(
+      ellipse at 78% 15%,
+      color-mix(in srgb, var(--theme) 20%, transparent),
+      transparent 55%
+    ),
+    linear-gradient(
+      134deg,
+      #131617 5%,
+      color-mix(in srgb, var(--theme) 14%, #24262a) 39%,
+      #101216 67%,
+      #2d3030 95%
+    );
+}
+.front-face.ground-obsidian.mat-prismatic .material-flare {
+  opacity: 0.45;
+  mix-blend-mode: screen;
+}
+.front-face.ground-obsidian.mat-prismatic .print-tint {
+  opacity: 0.42;
+  mix-blend-mode: screen;
+}
+.front-face.ground-obsidian.mat-prismatic .material-sparkle {
+  opacity: 0.55;
+}
+.back-face.ground-obsidian {
+  border-color: color-mix(in srgb, var(--theme) 50%, #66665f);
+  background: linear-gradient(
+    137deg,
+    color-mix(in srgb, var(--theme) 20%, #232126),
+    #15171a 54%,
+    #2b2925
+  );
+}
+.front-face.edge-glow-jade .material-base,
+.back-face.edge-glow-jade {
+  box-shadow:
+    inset 0 0 0 0.39cqw #c5ffe0,
+    inset 0 0 2cqw #70efb899,
+    0 0 1.25cqw #53db9a77;
+}
+.uv-inscription {
+  position: absolute;
+  z-index: 1;
+  top: 11.9%;
+  left: 8%;
+  max-width: 69%;
+  pointer-events: none;
+  white-space: nowrap;
+  opacity: var(--latent-ink, 0);
+  font:
+    650 2.85cqw/1.3 'Microsoft YaHei',
+    sans-serif;
+  letter-spacing: 0.045em;
+  color: #d4ffe3;
+  text-shadow:
+    0 0 0.35cqw #255946,
+    0 0 0.95cqw #71ffba;
+  transform: translateZ(4px);
+}
+.front-face.mat-silver .uv-inscription,
+.front-face.mat-prismatic:not(.ground-obsidian) .uv-inscription {
+  color: #244b4d;
+  text-shadow:
+    0 0 0.25cqw #bdf8e6,
+    0 0 0.57cqw #66e4be;
+}
+.back-inscription {
+  font:
+    600 3.85cqw/1.2 'Microsoft YaHei',
+    sans-serif;
+  color: color-mix(in srgb, var(--theme) 40%, #e2ebdf);
+  letter-spacing: 0.18em;
+  text-shadow: 0 1px #111a;
+}
+
+/* Light passes through the ice and shell editions. Their receipts use a darker backing. */
+.front-face:is(.ground-frost, .ground-nacre) {
+  --ink: #203847;
+  --foil-edge: #f2ffff;
+}
+.front-face.ground-frost .material-base {
+  background:
+    radial-gradient(ellipse at var(--lx) var(--ly), #ffffffd9 3%, transparent 61%),
+    linear-gradient(137deg, #fbffffe8, #bed7e3dc 31%, #eff9fbe8 50%, #b8d0deda 76%, #e5f4f9ed);
+  box-shadow:
+    inset 0.6cqw 0.5cqw 0.45cqw #fff,
+    inset -0.6cqw -0.6cqw 0.5cqw #91baccbd;
+}
+.front-face.ground-frost .material-etch {
+  opacity: 0.28;
+}
+.front-face.ground-frost .crystal-optics {
+  opacity: 0.73;
+}
+.back-face.ground-frost {
+  border-color: #c9e4f0;
+  background: linear-gradient(144deg, #7d9eae -9%, #30495b 30%, #203544 64%, #6c8fa3 111%);
+}
+.front-face.ground-nacre .material-base {
+  background:
+    repeating-radial-gradient(
+      ellipse at 9% 107%,
+      transparent 0 2.8%,
+      #d2b59c47 3%,
+      #fff4df68 3.35%,
+      transparent 4.2%
+    ),
+    conic-gradient(
+      from -48deg at var(--lx) var(--ly),
+      #eddbcf,
+      #a5c6be,
+      #eee1c9,
+      #c5b1c9,
+      #f6ead7,
+      #abd0c9,
+      #eddbcf
+    );
+}
+.front-face.ground-nacre .material-flare {
+  opacity: 0.5;
+  mix-blend-mode: soft-light;
+}
+.back-face.ground-nacre {
+  border-color: #cbbeba;
+  background:
+    radial-gradient(ellipse at var(--lx) var(--ly), #b9998e4d, transparent 70%),
+    linear-gradient(134deg, #685e69, #324349 41%, #3e404d 71%, #776462);
+}
+.front-face.ground-graphite {
+  --ink: #edf2e9;
+  --foil-edge: color-mix(in srgb, var(--theme) 35%, #a3a7a6);
+}
+.front-face.ground-graphite .material-base,
+.back-face.ground-graphite {
+  background:
+    radial-gradient(ellipse at var(--lx) var(--ly), #ffffff14 0%, transparent 54%),
+    linear-gradient(
+      127deg,
+      #101415,
+      color-mix(in srgb, var(--theme) 14%, #212428) 39%,
+      #15191b 63%,
+      #33373a
+    );
+  border-color: #9da7a8;
+}
+.ground-graphite .crystal-optics {
+  filter: saturate(0.13);
+  opacity: 0.62;
+}
+.front-face.ground-graphite .material-etch {
+  opacity: 0.25;
+}
+.front-face.ground-graphite .material-flare {
+  background: linear-gradient(
+    114deg,
+    transparent 25%,
+    color-mix(in srgb, var(--theme) 36%, #acafb8) 44%,
+    transparent 57%
+  );
+  background-size: 205% 100%;
+  background-position: var(--lx) var(--ly);
+  opacity: 0.43;
+  mix-blend-mode: soft-light;
+}
+.ground-graphite .print-tint,
+.ground-graphite.has-aura .material-sparkle {
+  filter: saturate(0.45);
+  opacity: 0.24;
+}
+.front-face.ground-graphite .uv-inscription {
+  color: #d4ffe2;
+  text-shadow: 0 0 0.4cqw #244b3d;
+}
+.front-face:is(.ground-nacre, .ground-frost) .uv-inscription {
+  color: #164758;
+  text-shadow: 0 0 0.4cqw #f5fff0;
+}
+
+.wash-amber-red {
+  --wash-light: #e8a45c;
+  --wash-field: #87312d;
+  --wash-dark: #38191d;
+}
+.wash-emerald {
+  --wash-light: #79c6a8;
+  --wash-field: #17463c;
+  --wash-dark: #0b1f21;
+}
+.front-face:is(.wash-amber-red, .wash-emerald) {
+  --ink: #fff2db;
+  --foil-edge: var(--wash-light);
+}
+.front-face:is(.wash-amber-red, .wash-emerald) .material-base,
+.back-face:is(.wash-amber-red, .wash-emerald) {
+  background:
+    radial-gradient(
+      ellipse at var(--lx) var(--ly),
+      color-mix(in srgb, var(--wash-light) 42%, transparent),
+      transparent 67%
+    ),
+    linear-gradient(
+      132deg,
+      var(--wash-field) 0%,
+      var(--wash-dark) 51%,
+      var(--wash-field) 90%,
+      var(--wash-light) 119%
+    );
+  border-color: var(--wash-light);
+}
+.front-face:is(.wash-amber-red, .wash-emerald) .material-flare {
+  opacity: 0.53;
+  mix-blend-mode: soft-light;
+}
+.front-face:is(.wash-amber-red, .wash-emerald) .uv-inscription {
+  color: #e3ffe6;
+  text-shadow: 0 0 0.5cqw #183e33;
+}

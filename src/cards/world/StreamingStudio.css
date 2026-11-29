@@ -1,0 +1,126 @@
+@import '../editions/socialCommerce.css';
+
+/* All movements follow the physical spring and honor its reduced-motion settings. */
+.world-yt-ray {
+  transform: translate(calc(var(--opt-x, 0px) * 1.35), calc(var(--opt-y, 0px) * 0.46));
+}
+.world-yt-key {
+  transform: translate(calc(var(--opt-x, 0px) * 0.24), calc(var(--opt-y, 0px) * 0.2));
+}
+.front-face:has(.world-yt-rim, .world-adobe-bus) .edition-plate {
+  top: 14%;
+}
+.social-rim-tab.world-yt-rim {
+  --tab-ink: #28292b;
+  --tab-bright: #e2d7c5;
+  --tab-mid: #aa9e8d;
+  padding: 0 2.4cqw;
+  gap: 0.95cqw;
+}
+.social-rim-tab.world-yt-rim .world-region-flag {
+  width: 5.8cqw;
+  height: 3.8cqw;
+}
+.social-rim-tab.world-yt-rim b {
+  font-size: 2.55cqw;
+  border-left: 0.19cqw solid #776f61;
+  padding-left: 0.75cqw;
+}
+.social-rim-tab.world-dolby-rim {
+  --tab-ink: #243a46;
+  --tab-mid: #b6a8b8;
+  height: 6.65cqw;
+  min-width: 43%;
+  gap: 1.45cqw;
+  padding: 0 2.7cqw;
+  background:
+    repeating-linear-gradient(
+      107deg,
+      transparent 0 0.47cqw,
+      #ebffff55 0.55cqw 0.69cqw,
+      transparent 0.8cqw 1.15cqw
+    ),
+    linear-gradient(106deg, #bbd2cf, #e6d3e3 23%, #cae9e3 43%, #d8c8dc 63%, #efdfba 81%, #b7d6d3);
+  background-size: 150% 100%;
+  background-position: calc(50% + var(--opt-x, 0px)) 0;
+  border: 0.35cqw solid #ecdfcd;
+  border-top: 0;
+}
+.social-rim-tab.world-dolby-rim b {
+  font:
+    750 3.58cqw/1 'Segoe UI',
+    Arial,
+    sans-serif;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+.world-dolby-rim i {
+  font-style: normal;
+}
+.world-velvet-sheen {
+  transform: translateX(calc(var(--opt-x, 0px) * 1.12));
+}
+.world-n-ribbon {
+  transform: translate(calc(var(--opt-x, 0px) * 0.24), calc(var(--opt-y, 0px) * 0.25));
+}
+.world-wrapped-lines {
+  transform: translate(calc(var(--opt-x, 0px) * 0.58), calc(var(--opt-y, 0px) * -0.3));
+}
+.world-wrapped-echo {
+  transform: translate(calc(var(--opt-x, 0px) * -0.48), calc(var(--opt-y, 0px) * 0.48));
+}
+.world-disney-bursts {
+  transform: translate(calc(var(--opt-x, 0px) * -0.42), calc(var(--opt-y, 0px) * -0.4));
+  opacity: calc(0.64 + var(--latent-ink, 0) * 0.36);
+  filter: drop-shadow(0 0 0.65px #d5b6c9);
+}
+.world-disney-trail {
+  transform: translate(calc(var(--opt-x, 0px) * 0.6), calc(var(--opt-y, 0px) * 0.48));
+}
+.world-paper-stock {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: repeating-linear-gradient(
+    8deg,
+    transparent 0 0.75cqw,
+    #9b8b640b 0.85cqw 1cqw,
+    transparent 1.1cqw 1.4cqw
+  );
+}
+.front-face.ground-frost:has(.world-paper-stock) .material-base {
+  background:
+    radial-gradient(ellipse at var(--lx) var(--ly), #faf8edb0 1%, transparent 66%),
+    linear-gradient(137deg, #d0d0c5 0%, #e1dfce 27%, #ebe8d9 54%, #c6c9be 100%);
+}
+.front-face:has(.world-paper-stock) .print-tint {
+  opacity: 0.045;
+}
+.front-face:has(.world-paper-stock) .material-sparkle {
+  opacity: 0.13;
+}
+.front-face:has(.world-paper-stock) .material-flare {
+  opacity: 0.23;
+}
+.world-notion-shadow {
+  transform: translate(calc(var(--opt-x, 0px) * -0.67), calc(var(--opt-y, 0px) * -0.59));
+}
+.world-notion-edge {
+  transform: translate(calc(var(--opt-x, 0px) * 0.15), calc(var(--opt-y, 0px) * 0.13));
+}
+.world-obsidian-links {
+  transform: translate(calc(var(--opt-x, 0px) * -0.36), calc(var(--opt-y, 0px) * -0.4));
+}
+.world-obsidian-halo {
+  transform: translate(calc(var(--opt-x, 0px) * 0.44), calc(var(--opt-y, 0px) * 0.38));
+}
+.world-obsidian-facet {
+  transform: translate(calc(var(--opt-x, 0px) * 1.1), calc(var(--opt-y, 0px) * 0.49));
+}
+.world-adobe-bus {
+  transform: translateX(calc(var(--opt-x, 0px) * 0.7));
+}
+.world-adobe-proof {
+  transform: translateX(calc(var(--opt-x, 0px) * -0.32));
+}

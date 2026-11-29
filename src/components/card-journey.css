@@ -1,0 +1,265 @@
+/* A print credit in the top margin, including the full-screen reveal. */
+.creator-watermark {
+  position: fixed;
+  z-index: 12;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  color: #b4ad98;
+  text-shadow: 0 1px 3px #080909dc;
+  font:
+    400 11px/1.25 var(--mono),
+    'Microsoft YaHei',
+    sans-serif;
+  letter-spacing: 0.045em;
+}
+
+body:has(dialog.edition-reveal[open]) #root > .creator-watermark {
+  visibility: hidden;
+}
+
+/* Owned prints hang directly on the wall. Their labels share the card's footprint. */
+.owned-library .catalog-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(180px, 100%), 1fr));
+  gap: clamp(25px, 3vw, 46px) clamp(15px, 2.1vw, 32px);
+  padding: 8px 0 24px;
+  align-items: start;
+}
+.owned-library .catalog-tile {
+  width: min(100%, 218px);
+  justify-self: center;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.owned-library .catalog-image {
+  height: clamp(195px, 16vw, 250px);
+  overflow: visible;
+  background: transparent;
+}
+.owned-library .catalog-card {
+  height: 94%;
+  transform: none;
+}
+.owned-library .catalog-entry:hover .catalog-card,
+.owned-library .catalog-entry:focus-visible .catalog-card {
+  transform: translateY(-4px) rotate(-1.4deg);
+}
+.owned-library .catalog-name,
+.owned-library .catalog-actions {
+  padding: 0;
+  flex-wrap: wrap;
+  column-gap: 6px;
+  row-gap: 2px;
+}
+.owned-library .catalog-name {
+  margin: 13px 0 3px;
+}
+.owned-library .catalog-name h2 {
+  font-size: 16px;
+}
+.owned-library .catalog-name > span {
+  color: #cec5b2;
+}
+.owned-library .catalog-actions {
+  color: #aaa99e;
+}
+.owned-library .catalog-entry:focus-visible {
+  outline-offset: 5px;
+  border-radius: 6px;
+}
+
+/* The catalog proof is neutral. Unlocking brings the app's optical tint into the entire mount. */
+.profile[data-ownership='locked'] {
+  border-color: #383b3d;
+  background: linear-gradient(120deg, #1d2022, #141618);
+}
+.profile[data-ownership='locked'] .profile-stage {
+  border-color: #35383a;
+  background: radial-gradient(ellipse at 50% 58%, #303339, #191b1e 61%, #151719);
+}
+.profile-stage.is-unlit .stage-lines {
+  color: #acb1b5;
+  opacity: 0.06;
+}
+.profile-stage.is-unlit .stage-lamp {
+  background: #b4c2d214;
+}
+.profile-stage.is-unlit .display-plinth {
+  filter: grayscale(1);
+  opacity: 0.54;
+}
+.profile[data-ownership='locked'] .profile-issuer {
+  color: #a8acaf;
+}
+.profile-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.profile .profile-state i {
+  width: 6px;
+  height: 6px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+}
+.profile[data-ownership='owned'] {
+  --mount-ink: color-mix(in srgb, var(--profile-color) 54%, #ece1ce);
+  border-color: color-mix(in srgb, var(--profile-color) 27%, #383c3a);
+  background:
+    radial-gradient(
+      ellipse at 77% 0%,
+      color-mix(in srgb, var(--profile-color) 10%, transparent),
+      transparent 63%
+    ),
+    #161a1b;
+}
+.profile[data-ownership='owned'] .profile-stage {
+  border-color: color-mix(in srgb, var(--profile-color) 21%, #303639);
+  background:
+    radial-gradient(
+      ellipse 54% 48% at 49% 51%,
+      color-mix(in srgb, var(--profile-color) 32%, #292b2a),
+      transparent 89%
+    ),
+    linear-gradient(
+      144deg,
+      color-mix(in srgb, var(--profile-color) 17%, #262c2f),
+      #171b1e 54%,
+      color-mix(in srgb, var(--profile-color) 10%, #171b1d)
+    );
+}
+.owned-spotlight {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.owned-spotlight::before {
+  content: '';
+  position: absolute;
+  inset: -25% -14% 1%;
+  background: conic-gradient(
+    from 133deg at 68% 0%,
+    transparent 0 33deg,
+    color-mix(in srgb, var(--profile-color) 18%, transparent) 47deg,
+    #f1ece713 55deg,
+    transparent 70deg
+  );
+  filter: blur(13px);
+}
+.owned-spotlight::after {
+  content: '';
+  position: absolute;
+  left: 23%;
+  right: 23%;
+  top: calc(50% + min(35%, 192px));
+  height: 6%;
+  background: radial-gradient(
+    ellipse,
+    #050708b3 8%,
+    color-mix(in srgb, var(--profile-color) 17%, transparent) 46%,
+    transparent 72%
+  );
+  filter: blur(6px);
+}
+.profile[data-ownership='owned'] .profile-stage .mounted-card {
+  height: min(70%, 384px);
+  top: 50%;
+  bottom: auto;
+  transform: translate(-50%, -50%) rotate(-2deg);
+}
+.profile[data-ownership='owned'] .profile-state,
+.profile[data-ownership='owned'] .identity strong {
+  color: var(--mount-ink);
+}
+.profile[data-ownership='owned'] .profile-state i {
+  background: var(--mount-ink);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--profile-color) 55%, transparent);
+}
+.profile[data-ownership='owned'] .profile-issuer {
+  color: #b9bcb4;
+}
+.profile[data-ownership='owned'] .profile-details > div {
+  border-color: color-mix(in srgb, var(--profile-color) 12%, #383b36);
+}
+
+/* The outgoing page holds its original scroll position until the card clears its slot. */
+.departing-viewport {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(ellipse 85% 52% at 45% 5%, #29272250, transparent 80%), #0b0c0d;
+  animation: collection-depart 390ms cubic-bezier(0.42, 0, 0.48, 1) both;
+}
+.departing-viewport .collection-content {
+  position: relative;
+  top: var(--departure-top);
+  width: var(--departure-width);
+}
+.departing-viewport [data-departing],
+.detail-route.is-arriving .mounted-card {
+  visibility: hidden;
+}
+.detail-route.is-arriving .inspection-panel,
+.detail-route.is-arriving .profile-info,
+.detail-route.is-arriving .reader-header,
+.detail-route.is-arriving .side-flag {
+  animation: card-details-arrive 255ms 185ms ease-out backwards;
+}
+@keyframes card-details-arrive {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes collection-depart {
+  0%,
+  17% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.card-flight {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  overflow: hidden;
+  pointer-events: none;
+}
+.flight-plane {
+  position: absolute;
+  left: 0;
+  top: 0;
+  aspect-ratio: 5/7;
+  transform-origin: center;
+  will-change: transform;
+}
+.flight-arc {
+  position: absolute;
+  inset: 0;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .owned-library .catalog-entry:hover .catalog-card,
+  .owned-library .catalog-entry:focus-visible .catalog-card {
+    transform: none;
+  }
+  .departing-viewport {
+    animation: none;
+  }
+}

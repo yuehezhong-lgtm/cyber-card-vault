@@ -1,0 +1,55 @@
+.relay-latency {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 0.3%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 1.3cqw;
+  padding: 0.65cqw 2.6cqw 0.76cqw;
+  border: 0.22cqw solid #838f87;
+  border-top: 0;
+  border-radius: 0 0 1.25cqw 1.25cqw;
+  color: #d5f4de;
+  background: linear-gradient(128deg, #21322f, #122728 70%, #35433c);
+  font:
+    600 3.2cqw/1.2 'Consolas',
+    monospace;
+  white-space: nowrap;
+}
+.relay-latency i {
+  height: 1.55cqw;
+  width: 1.55cqw;
+  border-radius: 50%;
+  background: #83f0b2;
+  box-shadow: 0 0 1cqw #8df8ba;
+}
+.interactive .relay-latency i {
+  animation: relay-pilot 2.6s ease-in-out infinite;
+}
+.relay-packets {
+  stroke-dashoffset: var(--shift, 0px);
+}
+.whale-liquid-light {
+  transform: translate(var(--opt-x, 0px), var(--opt-y, 0px));
+}
+.kimi-star-glint {
+  transform: translate(var(--opt-x, 0px), var(--opt-y, 0px));
+}
+@keyframes relay-pilot {
+  0%,
+  100% {
+    opacity: 0.66;
+    box-shadow: 0 0 0.5cqw #8df8ba;
+  }
+  48% {
+    opacity: 1;
+    box-shadow: 0 0 1.9cqw #8df8ba;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .interactive .relay-latency i {
+    animation: none;
+  }
+}

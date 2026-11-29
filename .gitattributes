@@ -1,0 +1,3 @@
+# Preserve the bytes hashed into the offline cache revision.
+public/** -text
+scripts/service-worker.template.js -text

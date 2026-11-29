@@ -1,0 +1,42 @@
+.hobby-rim {
+  position: absolute;
+  z-index: 4;
+  top: 0.55%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6cqw;
+  max-width: 78%;
+  padding: 0.55cqw 4cqw 0.7cqw;
+  border: 1px solid #ffffff6a;
+  border-radius: 0 0 1.8cqw 1.8cqw;
+  transform: translateX(-50%);
+  font: 650 2.6cqw/1.05 var(--mono, monospace);
+  letter-spacing: 0.15em;
+  white-space: nowrap;
+}
+.hobby-rim svg {
+  width: 4.5cqw;
+  height: 2.9cqw;
+}
+.hobby-kom {
+  color: #453722;
+  background: linear-gradient(112deg, #ad794c, #f6d5a4 33%, #c09762 72%, #ead0a4);
+}
+.hobby-streak {
+  color: #393149;
+  background: linear-gradient(112deg, #9e82b0, #d7c4df 40%, #af9ac3 77%, #cabcce);
+}
+.hobby-glint {
+  transform: translate(var(--opt-x, 0px), var(--opt-y, 0px));
+}
+.hobby-glitch {
+  transform: translateX(calc(var(--opt-x, 0px) * 0.47));
+}
+.hobby-trace {
+  stroke-dashoffset: var(--shift, 0px);
+}
+.hobby-band {
+  transform: translateY(calc(var(--opt-y, 0px) * var(--band-phase)));
+}

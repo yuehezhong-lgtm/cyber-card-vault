@@ -1,0 +1,245 @@
+.wc-caption {
+  font:
+    600 4.2px Consolas,
+    'Microsoft YaHei',
+    monospace;
+  letter-spacing: 0.66px;
+  fill: currentColor;
+  opacity: 0.82;
+}
+.wc-streak-tab {
+  position: absolute;
+  left: 50%;
+  top: 0.45%;
+  translate: -50% 0;
+  min-width: 27%;
+  max-width: 72%;
+  height: 5.7cqw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.05cqw;
+  padding: 0 3.2cqw;
+  border: 0.22cqw solid #92a183;
+  border-top: 0;
+  border-radius: 0 0 1.45cqw 1.45cqw;
+  box-shadow:
+    inset 0 -0.23cqw 0 #f4f0cb8a,
+    0 0.3cqw 0.5cqw #27302250;
+  background: linear-gradient(104deg, #a3b098, #e1e6c8 43%, #dce3c3 58%, #99a68b);
+  color: #324936;
+  font:
+    660 3cqw/1 'Microsoft YaHei',
+    sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+  pointer-events: none;
+}
+.wc-streak-tab.lit {
+  background: linear-gradient(104deg, #c48d5e, #f5d4a0 44%, #f2cc91 57%, #bc885e);
+  border-color: #ab845c;
+  color: #5e3b29;
+}
+.wc-streak-tab b {
+  font:
+    700 3.3cqw/1 Consolas,
+    monospace;
+}
+
+.front-face:has([data-feature='playstation-symbol-die']) .card-lettering strong {
+  font-size: 9.45cqw;
+}
+.front-face:has([data-feature='xbox-armour']) .card-lettering strong {
+  font-size: 9.75cqw;
+}
+.front-face:has([data-feature='nintendo-pixel-coin']) .card-lettering strong {
+  font-size: 8.45cqw;
+  line-height: 0.99;
+  max-width: 96%;
+}
+/* Foil reflects the engine's moving spot. Ink on silver stock keeps its original color. */
+.front-face.ground-frost:has([data-feature='telegram-paper-plane']) .material-base {
+  background:
+    radial-gradient(ellipse at var(--lx) var(--ly), #f9fcffba, transparent 64%),
+    linear-gradient(145deg, #b8d7ed, #d3edf5 38%, #b1d2e4 68%, #c7c7de);
+}
+.front-face.ground-frost:has([data-feature='telegram-paper-plane']) .print-tint {
+  background: linear-gradient(
+    118deg,
+    transparent 14%,
+    #a1d3e75e 37%,
+    #f4e6e780 47%,
+    #d5b5e17c 53%,
+    #9fcae84f 66%,
+    transparent 79%
+  );
+  background-size: 163% 110%;
+  background-position: var(--lx) var(--ly);
+}
+.wc-star-glint {
+  transform: translate(calc(var(--opt-x, 0px) * 0.23), calc(var(--opt-y, 0px) * 0.23));
+}
+.wc-wing-glint {
+  opacity: calc(0.45 + var(--latent-ink, 0) * 0.5);
+}
+.wc-flight-trace {
+  stroke-dashoffset: var(--shift, 0px);
+}
+
+.front-face:is(.ground-obsidian, .ground-graphite):has([data-feature='x-titanium']) .material-base {
+  background:
+    repeating-linear-gradient(91deg, #f0f5ed12 0 0.09cqw, transparent 0.12cqw 0.56cqw),
+    radial-gradient(ellipse at var(--lx) var(--ly), #a4b4c354, transparent 65%),
+    linear-gradient(136deg, #20262d, #4e565e 35%, #293137 62%, #181e24 83%, #47515a);
+}
+.front-face:is(.ground-obsidian, .ground-graphite):has([data-feature='x-titanium'])
+  .material-flare {
+  opacity: 0.39;
+}
+.wc-x-star {
+  transform: translate(calc(var(--opt-x, 0px) * 0.27), calc(var(--opt-y, 0px) * 0.22));
+}
+
+.front-face.mat-holo:has([data-feature='discord-voice-console']) .material-base {
+  background:
+    radial-gradient(ellipse at var(--lx) var(--ly), #bb9be463, transparent 64%),
+    linear-gradient(135deg, #323047, #61557c 38%, #413a62 61%, #2d3048);
+}
+.front-face.mat-crystal:has([data-feature='discord-voice-console']) .material-base {
+  background:
+    radial-gradient(ellipse at var(--lx) var(--ly), #ceb3fc6b, transparent 63%),
+    linear-gradient(141deg, #2f3049, #645a88 35%, #48416a 63%, #292c45);
+}
+.wc-boost-gem {
+  transform: translate(calc(var(--opt-x, 0px) * 0.34), calc(var(--opt-y, 0px) * 0.3));
+}
+.wc-voice-strips {
+  transform: translateY(calc(var(--opt-y, 0px) * 0.18));
+  opacity: calc(0.65 + var(--latent-ink, 0) * 0.35);
+}
+
+.front-face.ground-obsidian:has([data-feature='playstation-symbol-die']) .material-base {
+  background:
+    radial-gradient(ellipse at var(--lx) var(--ly), #d3a55749, transparent 56%),
+    repeating-linear-gradient(131deg, transparent 0 9%, #dfb87216 9.2% 9.42%, transparent 9.6% 16%),
+    linear-gradient(135deg, #191a1e, #393530 36%, #23242a 62%, #17171b 83%, #4a4236);
+}
+.front-face.ground-obsidian:has([data-feature='playstation-symbol-die']) .material-flare {
+  background: linear-gradient(
+    119deg,
+    transparent 27%,
+    #a8813a35 40%,
+    #e7c78c9c 47%,
+    #98723940 56%,
+    transparent 67%
+  );
+  background-position: var(--lx) var(--ly);
+  background-size: 165% 115%;
+  opacity: 0.69;
+}
+.wc-ps-glyphs {
+  filter: drop-shadow(0 0.25px 0.1px #231f2850);
+  opacity: calc(0.78 + var(--latent-ink, 0) * 0.22);
+}
+
+.front-face:is(.mat-holo, .mat-prismatic, .mat-crystal):has([data-feature='xbox-armour'])
+  .material-base {
+  background:
+    radial-gradient(ellipse at var(--lx) var(--ly), #9cb97465, transparent 62%),
+    repeating-linear-gradient(
+      150deg,
+      transparent 0 10.8%,
+      #b6ce9c19 11% 11.4%,
+      transparent 11.6% 17.1%
+    ),
+    linear-gradient(139deg, #24342f, #465f47 39%, #2c4539 62%, #182d29 87%, #465a43);
+}
+.front-face.mat-holo:has([data-feature='xbox-armour']) .material-flare {
+  background: linear-gradient(
+    124deg,
+    transparent 30%,
+    #a7de992f 42%,
+    #bcdd99a3 49%,
+    #83bf8b30 56%,
+    transparent 68%
+  );
+  background-size: 165% 110%;
+  background-position: var(--lx) var(--ly);
+  opacity: 0.7;
+}
+.wc-visor-glint {
+  stroke-dasharray: 24 5 21 3 13;
+  stroke-dashoffset: var(--shift, 0px);
+}
+
+.front-face:is(.mat-holo, .ground-obsidian):has([data-feature='nintendo-pixel-coin'])
+  .material-base {
+  background:
+    radial-gradient(ellipse at var(--lx) var(--ly), #dd926b61, transparent 65%),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 6%,
+      #d7917513 6.2% 6.45%,
+      transparent 6.65% 11.6%
+    ),
+    linear-gradient(131deg, #3e3535, #80494a 40%, #633d43 62%, #3f3239 86%);
+}
+.front-face.mat-prismatic:not(.ground-obsidian):has([data-feature='nintendo-pixel-coin'])
+  .print-tint {
+  background: linear-gradient(
+    114deg,
+    #b873663f,
+    transparent 28%,
+    #eba0a666 38%,
+    #f3d08b94 46%,
+    #d7b9d772 55%,
+    #ab9cc461 66%,
+    transparent 78%
+  );
+  background-size: 156% 118%;
+  background-position: var(--lx) var(--ly);
+}
+.front-face.mat-holo:has([data-feature='nintendo-pixel-coin']) .material-flare {
+  opacity: 0.35;
+}
+.wc-coin-hop {
+  transform: translateY(calc(var(--opt-y, 0px) * -0.22));
+}
+.wc-pixel-spark {
+  opacity: calc(0.45 + var(--latent-ink, 0) * 0.53);
+}
+
+.front-face.mat-prismatic:has([data-feature='duolingo-owl']) .print-tint {
+  background: linear-gradient(
+    122deg,
+    #61a97836,
+    transparent 27%,
+    #9cca9e63 37%,
+    #d7e3a08c 46%,
+    #9dccce88 52%,
+    #ae9edb72 58%,
+    transparent 75%
+  );
+  background-size: 164% 120%;
+  background-position: var(--lx) var(--ly);
+}
+.wc-flame-live {
+  transform-box: fill-box;
+  transform-origin: 52% 92%;
+  transform: skewX(calc(var(--ry, 0deg) * -0.12));
+}
+.wc-duo-eyes {
+  transform: translate(calc(var(--opt-x, 0px) * 0.15), calc(var(--opt-y, 0px) * 0.12));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wc-star-glint,
+  .wc-x-star,
+  .wc-boost-gem,
+  .wc-voice-strips,
+  .wc-coin-hop,
+  .wc-flame-live,
+  .wc-duo-eyes {
+    transform: none;
+  }
+}

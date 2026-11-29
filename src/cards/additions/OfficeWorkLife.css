@@ -1,0 +1,94 @@
+/* Each print reacts to the same spring-filtered light coordinates as its stock. */
+.wl-ms-pane-0 {
+  transform: translate(calc(var(--opt-x, 0px) * -0.42), calc(var(--opt-y, 0px) * -0.36));
+}
+.wl-ms-pane-1 {
+  transform: translate(calc(var(--opt-x, 0px) * 0.34), calc(var(--opt-y, 0px) * -0.26));
+}
+.wl-ms-pane-2 {
+  transform: translate(calc(var(--opt-x, 0px) * -0.23), calc(var(--opt-y, 0px) * 0.25));
+}
+.wl-ms-pane-3 {
+  transform: translate(calc(var(--opt-x, 0px) * 0.57), calc(var(--opt-y, 0px) * 0.4));
+}
+.wl-apple-rim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.wl-apple-service {
+  transform: translate(calc(var(--opt-x, 0px) * -0.43), calc(var(--opt-y, 0px) * -0.32));
+}
+.wl-apple-one {
+  transform: translate(calc(var(--opt-x, 0px) * 0.51), calc(var(--opt-y, 0px) * 0.42));
+}
+.wl-canva-removal {
+  transform: translateX(calc(var(--opt-x, 0px) * 1.06));
+}
+.wl-canva-cutout {
+  transform: translate(calc(var(--opt-x, 0px) * -0.23), calc(var(--opt-y, 0px) * -0.25));
+}
+.wl-canva-dust {
+  transform: translate(calc(var(--opt-x, 0px) * 0.84), calc(var(--opt-y, 0px) * 0.47));
+  opacity: calc(0.69 + var(--latent-ink, 0) * 0.31);
+}
+.wl-deepl-source {
+  transform: translate(calc(var(--opt-x, 0px) * -0.44), calc(var(--opt-y, 0px) * -0.37));
+}
+.wl-deepl-target {
+  transform: translate(calc(var(--opt-x, 0px) * 0.54), calc(var(--opt-y, 0px) * 0.42));
+}
+.wl-prime-smile {
+  transform: translate(calc(var(--opt-x, 0px) * 2.85), calc(var(--opt-y, 0px) * 0.55));
+}
+.wl-costco-gem path:last-child {
+  transform: translate(calc(var(--opt-x, 0px) * 0.21), calc(var(--opt-y, 0px) * 0.2));
+}
+.wl-uber-skyline {
+  transform: translateX(calc(var(--opt-x, 0px) * -0.37));
+}
+.wl-uber-trails {
+  transform: translate(calc(var(--opt-x, 0px) * 0.85), calc(var(--opt-y, 0px) * -0.4));
+}
+.wl-lock-dial {
+  transform-origin: 0 0;
+  transform: rotate(calc(var(--ry, 0deg) * 1.75));
+}
+.front-face.ground-frost:has(.wl-ms-pane) .material-flare {
+  opacity: 0.29;
+}
+.front-face.ground-frost:has(.wl-ms-pane) .material-sparkle {
+  opacity: 0.14;
+}
+.front-face.ground-obsidian:has(.wl-prime-smile) .material-base {
+  background:
+    radial-gradient(ellipse at var(--lx) var(--ly), #426f854f, transparent 65%),
+    linear-gradient(134deg, #111d31, #1e3950 42%, #101d2c 70%, #293947);
+}
+.front-face.ground-obsidian:has(.wl-uber-trails) .material-flare {
+  background: linear-gradient(
+    112deg,
+    transparent 20%,
+    #876c4938 37%,
+    #ddc58f80 43%,
+    #bc9c655c 47%,
+    transparent 63%
+  );
+  background-size: 220% 145%;
+  background-position: var(--lx) var(--ly);
+  mix-blend-mode: screen;
+}
+.front-face.ground-graphite:has(.wl-costco-gem) .material-flare {
+  background: linear-gradient(
+    120deg,
+    transparent 28%,
+    #829daa2e 39%,
+    #b7c8c255 44%,
+    transparent 54%
+  );
+  background-size: 210% 150%;
+  background-position: var(--lx) var(--ly);
+  opacity: 0.72;
+}

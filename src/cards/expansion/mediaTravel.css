@@ -1,0 +1,59 @@
+/* The plate inherits spring-filtered optical displacement from HoloCardEngine. */
+.mv-film-edge {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--relief-shadow, #627c70);
+  pointer-events: none;
+}
+.mv-far {
+  transform: translate(calc(var(--opt-x, 0px) * -0.42), calc(var(--opt-y, 0px) * -0.35));
+}
+.mv-near {
+  transform: translate(calc(var(--opt-x, 0px) * 0.65), calc(var(--opt-y, 0px) * 0.6));
+}
+.mv-liquid {
+  transform-box: fill-box;
+  transform-origin: center 12%;
+  transform: translateY(calc(var(--opt-y, 0px) * -0.35)) rotate(calc(var(--ry, 0deg) * -0.28));
+}
+.mv-bubbles-back {
+  transform: translate(calc(var(--opt-x, 0px) * -0.48), calc(var(--opt-y, 0px) * 0.45));
+}
+.mv-bubbles-front {
+  transform: translate(calc(var(--opt-x, 0px) * 0.82), calc(var(--opt-y, 0px) * -0.82));
+  filter: drop-shadow(0 0 1.1px #a5d6c5);
+}
+.mv-stage-light {
+  transform: translateX(calc(var(--opt-x, 0px) * 0.73));
+}
+.social-rim-tab.mv-song-rim {
+  color: #f5d998;
+  background: linear-gradient(105deg, #61453e, #81603f 35%, #493d40 68%, #796349);
+  border-color: #b19665;
+  letter-spacing: 0.1em;
+}
+.mv-song-rim i {
+  font-style: normal;
+  color: #fbe7a1;
+  text-shadow: 0 0 4px #e6bb78;
+  transform: translateX(calc(var(--opt-x, 0px) * 0.12));
+}
+.social-rim-tab.mv-flight-rim {
+  color: #d5e9e8;
+  background: linear-gradient(105deg, #2c4e59, #4c6f78, #2f535e);
+  border-color: #94b4b6;
+  font-variant-numeric: tabular-nums;
+}
+.mv-flight-rim span {
+  font-size: 0.8em;
+  border-left: 1px solid #87a8a8;
+  padding-left: 0.45em;
+}
+.mv-cloud-fog {
+  transform: translate(calc(var(--opt-x, 0px) * -0.76), calc(var(--opt-y, 0px) * -0.27));
+}
+.mv-lens-glint {
+  transform: translate(calc(var(--opt-x, 0px) * 0.48), calc(var(--opt-y, 0px) * 0.42));
+}

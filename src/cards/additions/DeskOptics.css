@@ -1,0 +1,165 @@
+.desk-caption {
+  font:
+    600 4.1px Consolas,
+    monospace;
+  letter-spacing: 0.67px;
+  fill: currentColor;
+  opacity: 0.82;
+}
+.desk-score {
+  position: absolute;
+  right: 8%;
+  top: 18.2%;
+  display: flex;
+  align-items: center;
+  gap: 0.8cqw;
+  padding: 0.58cqw 1.32cqw;
+  border: 0.19cqw solid #79af94;
+  border-radius: 0.72cqw;
+  font:
+    600 3.05cqw/1.05 Consolas,
+    monospace;
+  font-variant-numeric: tabular-nums;
+  color: #baf0c9;
+  background: linear-gradient(115deg, #264c43, #306153 56%, #24483e);
+  box-shadow:
+    0 0 1cqw #7dc29c66,
+    inset 0 0.15cqw 0.24cqw #cae9c354;
+  pointer-events: none;
+}
+.desk-score i {
+  width: 0.96cqw;
+  height: 0.96cqw;
+  border-radius: 50%;
+  background: #b4efb0;
+  box-shadow: 0 0 0.9cqw #b0f5b5;
+}
+.desk-score b {
+  font-weight: 700;
+}
+
+.front-face.mat-holo:has([data-feature='grammarly-proofsheet']) .material-base {
+  background:
+    radial-gradient(ellipse at var(--lx) var(--ly), #b4d6b557, transparent 60%),
+    repeating-linear-gradient(168deg, transparent 0 5.8%, #d5e8c913 6% 6.26%, transparent 6.5% 10%),
+    linear-gradient(136deg, #233f36, #356755 37%, #244c44 62%, #152e2b 89%);
+}
+.front-face.mat-holo:has([data-feature='grammarly-proofsheet']) .material-flare {
+  opacity: 0.45;
+}
+.desk-proof-ink {
+  opacity: calc(0.77 + var(--latent-ink, 0) * 0.23);
+}
+
+.front-face:has([data-feature='raycast-shortcut']):is(.ground-graphite, .ground-obsidian)
+  .material-base {
+  background:
+    radial-gradient(ellipse at var(--lx) var(--ly), #965e5650, transparent 59%),
+    repeating-linear-gradient(
+      139deg,
+      transparent 0 14%,
+      #b66a5817 14.15% 14.45%,
+      transparent 14.65% 21%
+    ),
+    linear-gradient(136deg, #1d2026, #373237 36%, #392c31 57%, #202329 82%, #493438);
+}
+.front-face:has([data-feature='raycast-shortcut']).mat-holo .material-flare {
+  background: linear-gradient(
+    121deg,
+    transparent 31%,
+    #bc6c5435 42%,
+    #eea380a8 48%,
+    #ad554b4a 55%,
+    transparent 69%
+  );
+  background-size: 160% 118%;
+  background-position: var(--lx) var(--ly);
+  opacity: 0.65;
+}
+.desk-shortcut-lift {
+  transform: translate(calc(var(--opt-x, 0px) * 0.21), calc(var(--opt-y, 0px) * 0.3));
+}
+.desk-software-drawers {
+  transform: translate(calc(var(--opt-x, 0px) * 0.13), calc(var(--opt-y, 0px) * 0.22));
+}
+.front-face.finish-gold:has([data-feature='setapp-library']) .material-base {
+  background:
+    radial-gradient(ellipse at var(--lx) var(--ly), #f6edce8c, transparent 62%),
+    repeating-linear-gradient(103deg, #fff6dd17 0 0.1cqw, transparent 0.15cqw 0.65cqw),
+    linear-gradient(137deg, #b3a284, #d9c49c 37%, #b8a380 60%, #e4d0a9 87%);
+}
+.front-face:is(.ground-graphite, .ground-obsidian):has([data-feature='proton-shield'])
+  .material-base {
+  background:
+    radial-gradient(ellipse at var(--lx) var(--ly), #a38db852, transparent 61%),
+    linear-gradient(147deg, #23202d, #393044 37%, #292330 64%, #1b1b24 89%, #4a4154);
+}
+.front-face.mat-holo:has([data-feature='proton-shield']) .material-flare {
+  opacity: 0.43;
+}
+.front-face.mat-crystal:has([data-feature='proton-shield']) .material-base {
+  background:
+    radial-gradient(ellipse at var(--lx) var(--ly), #be9de065, transparent 65%),
+    linear-gradient(142deg, #302737, #5b4b70 39%, #423951 67%, #252231);
+}
+.desk-prism-panels {
+  transform: translate(calc(var(--opt-x, 0px) * 0.12), calc(var(--opt-y, 0px) * 0.13));
+}
+.front-face.mat-holo:has([data-feature='linkedin-nameplate']) .material-base {
+  background:
+    radial-gradient(ellipse at var(--lx) var(--ly), #90b1c968, transparent 60%),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 11%,
+      #b5ccdc0d 11.2% 11.45%,
+      transparent 11.7% 17.1%
+    ),
+    linear-gradient(139deg, #233b4c, #385f78 37%, #26465b 62%, #1d3445 87%);
+}
+.front-face.mat-holo:has([data-feature='linkedin-nameplate']) .material-flare {
+  opacity: 0.43;
+}
+.desk-linked-gold {
+  filter: drop-shadow(0.14px 0.32px 0.05px #46504b);
+}
+.front-face.mat-holo:has([data-feature='zoom-gallery']) .material-base {
+  background:
+    radial-gradient(ellipse at var(--lx) var(--ly), #9dc9f077, transparent 62%),
+    linear-gradient(136deg, #2a3d51, #506f96 35%, #305778 62%, #223747 85%);
+}
+.front-face.mat-holo:has([data-feature='zoom-gallery']) .material-flare {
+  background: linear-gradient(
+    118deg,
+    transparent 29%,
+    #659aca41 39%,
+    #aed9ed99 48%,
+    #80b9da45 57%,
+    transparent 67%
+  );
+  background-size: 165% 118%;
+  background-position: var(--lx) var(--ly);
+  opacity: 0.68;
+}
+.desk-speaker {
+  filter: drop-shadow(0 0 0.8px #aee1ff);
+  stroke-dasharray: 99 4 6 4;
+  stroke-dashoffset: var(--shift, 0px);
+}
+.front-face:has([data-feature='kindle-paper-etch']) .card-lettering strong {
+  font:
+    500 9.3cqw/0.99 Georgia,
+    'Times New Roman',
+    serif;
+  letter-spacing: -0.054em;
+}
+.desk-paper-caption {
+  fill: #54594d;
+  opacity: 0.86;
+}
+@media (prefers-reduced-motion: reduce) {
+  .desk-shortcut-lift,
+  .desk-software-drawers,
+  .desk-prism-panels {
+    transform: none;
+  }
+}

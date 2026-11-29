@@ -1,0 +1,19 @@
+/* These sweeps inherit the physical card's spring-driven light coordinates. */
+.jianying-wave-light {
+  transform: translateX(var(--shift, 0px));
+}
+.jianying-playhead {
+  transform: translateX(calc(var(--shift, 0px) * 0.82));
+}
+.scanner-scanline {
+  transform: translateY(calc(var(--opt-y, 0px) * 2));
+}
+.mango-comment-track {
+  transform: translateX(calc(var(--opt-x, 0px) * 0.45));
+}
+.mango-comment-return {
+  transform: translateX(calc(var(--opt-x, 0px) * -0.42));
+}
+.ximalaya-reflection {
+  transform: translateX(var(--opt-x, 0px));
+}

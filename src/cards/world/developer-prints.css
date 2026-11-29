@@ -1,0 +1,7 @@
+.commit-scan {
+  transform: translateX(calc(var(--shift, 0px) * 1.8));
+  opacity: calc(0.19 + var(--latent-ink, 0) * 0.72);
+}
+.vector-cursor {
+  transform: translate(calc(var(--opt-x, 0px) * 0.52), calc(var(--opt-y, 0px) * 0.55));
+}

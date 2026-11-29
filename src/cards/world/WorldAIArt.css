@@ -1,0 +1,7 @@
+.world-ai-light {
+  transform: translate(var(--opt-x, 0px), var(--opt-y, 0px));
+}
+
+.world-ai-sea-glaze {
+  transform: translate(calc(var(--opt-x, 0px) * 0.28), calc(var(--opt-y, 0px) * 0.18));
+}

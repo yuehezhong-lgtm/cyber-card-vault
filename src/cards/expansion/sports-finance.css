@@ -1,0 +1,217 @@
+.sf-rim {
+  position: absolute;
+  top: 0.44%;
+  left: 50%;
+  translate: -50% 0;
+  min-width: 27%;
+  max-width: 72%;
+  height: 5.65cqw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.15cqw;
+  padding: 0 3.1cqw;
+  white-space: nowrap;
+  overflow: hidden;
+  border: 0.22cqw solid var(--sf-rim-edge, #b4a580);
+  border-top: 0;
+  border-radius: 0 0 1.35cqw 1.35cqw;
+  box-shadow:
+    inset 0 -0.25cqw 0 #f3edd58c,
+    0 0.3cqw 0.45cqw #18201f4d;
+  color: var(--sf-rim-ink, #493924);
+  background: linear-gradient(
+    105deg,
+    var(--sf-rim-side, #ae956c),
+    var(--sf-rim-bright, #e9d7a6) 41%,
+    var(--sf-rim-bright, #e9d7a6) 57%,
+    var(--sf-rim-side, #ae956c)
+  );
+  font:
+    650 3.05cqw/1 'Microsoft YaHei',
+    sans-serif;
+  pointer-events: none;
+}
+.sf-rim b {
+  font-family: Consolas, monospace;
+  font-size: 3.25cqw;
+}
+.sf-rim svg {
+  width: 4cqw;
+  height: 4cqw;
+  flex-shrink: 0;
+}
+.sf-rim-team i {
+  width: 3.1cqw;
+  height: 0.9cqw;
+  transform: skew(-20deg);
+  background: #74512d;
+}
+.sf-rim-ride {
+  --sf-rim-side: #8d9c9e;
+  --sf-rim-bright: #d3dfd9;
+  --sf-rim-edge: #637879;
+  --sf-rim-ink: #233c41;
+  gap: 0.8cqw;
+  font:
+    700 2.65cqw/1 Consolas,
+    monospace;
+}
+.sf-rim-ride b {
+  font-size: 3.05cqw;
+}
+.sf-rim-locker {
+  --sf-rim-side: #a76c5b;
+  --sf-rim-bright: #e6baa1;
+  --sf-rim-edge: #8d5c52;
+  --sf-rim-ink: #602e29;
+}
+.sf-rim-nasdaq {
+  --sf-rim-side: #2c5554;
+  --sf-rim-bright: #314b4b;
+  --sf-rim-edge: #6d8e80;
+  --sf-rim-ink: #c4eed7;
+  font:
+    700 2.95cqw/1 Consolas,
+    monospace;
+  letter-spacing: 0.08em;
+}
+.sf-rim-nasdaq i {
+  width: 1.65cqw;
+  height: 1.65cqw;
+  border-radius: 50%;
+  background: #91f5c1;
+  box-shadow: 0 0 1.3cqw #82e5ac;
+  animation: sf-lamp 2.25s ease-in-out infinite;
+}
+.sf-cap {
+  font:
+    600 4.15px Consolas,
+    'Microsoft YaHei',
+    monospace;
+  letter-spacing: 0.63px;
+  fill: currentColor;
+  opacity: 0.86;
+}
+
+/* The printed pigments sit beneath the tracked foil. Each stock keeps its own grain. */
+.front-face.ground-obsidian:has([data-feature='stadium-die']) .material-base {
+  background:
+    radial-gradient(ellipse at var(--lx) 8%, #abcfa659, transparent 55%),
+    repeating-linear-gradient(152deg, #174e3310 0 5.5%, #bad1b00c 5.7% 11.2%),
+    linear-gradient(142deg, #132a25, #295143 32%, #123a2e 57%, #0e2925 78%, #44604b);
+}
+.front-face.ground-obsidian:has([data-feature='amber-basketball']) .material-base {
+  background:
+    radial-gradient(ellipse at var(--lx) var(--ly), #d8a65250, transparent 62%),
+    repeating-linear-gradient(
+      173deg,
+      transparent 0 1.42%,
+      #e3bc8812 1.48% 1.56%,
+      transparent 1.7% 5.1%
+    ),
+    linear-gradient(129deg, #2d2829, #4c3427 31%, #66492c 54%, #2b2526 76%, #55402f);
+}
+.front-face.mat-prismatic:has([data-medal-foil='purple-gold']) .print-tint {
+  background: linear-gradient(
+    112deg,
+    #50396955 8%,
+    #9373a51f 24%,
+    #dcbefd70 39%,
+    #f5d390ab 47%,
+    #f6e8a253 51%,
+    #bd99d36b 58%,
+    #78669661 77%,
+    #60426e75
+  );
+  background-size: 164% 118%;
+  background-position: var(--lx) var(--ly);
+}
+.front-face.ground-obsidian:has([data-medal-foil='purple-gold']) .material-base {
+  background:
+    radial-gradient(ellipse at var(--lx) var(--ly), #c9a55c4a, transparent 67%),
+    linear-gradient(139deg, #302c39 2%, #564359 34%, #342b43 56%, #483b4d 78%, #79645b);
+}
+.front-face.ground-obsidian:has([data-feature='vintage-high-top']) .material-base {
+  background:
+    repeating-linear-gradient(
+      140deg,
+      transparent 0 11%,
+      #b1766220 11.2% 11.45%,
+      transparent 11.65% 22%
+    ),
+    radial-gradient(ellipse at var(--lx) var(--ly), #99534977, transparent 60%),
+    linear-gradient(137deg, #242529, #472c2c 36%, #32272a 63%, #181d22 86%, #644943);
+}
+.front-face.mat-holo:has([data-feature='terrace-scoreboard']) .material-base {
+  background:
+    radial-gradient(ellipse at var(--lx) var(--ly), #89bd9169, transparent 67%),
+    repeating-linear-gradient(90deg, transparent 0 11%, #e7dfac0d 11.4% 14%, transparent 14.4% 19%),
+    linear-gradient(149deg, #2b4840, #2f614d 37%, #204535 64%, #152e2b);
+}
+.front-face:is(.mat-holo, .mat-prismatic):has(
+    [data-feature='carbon-crankset'],
+    [data-feature='terrace-scoreboard'],
+    [data-feature='investor-journal']
+  )
+  .material-flare {
+  opacity: 0.43;
+}
+.front-face.mat-prismatic:has([data-feature='polyhedral-bull']) .print-tint {
+  background: linear-gradient(
+    118deg,
+    #c5774547 8%,
+    transparent 27%,
+    #f1ba8057 37%,
+    #faca9091 45%,
+    #97bed46b 51%,
+    #799fd773 60%,
+    #7086bf40 74%,
+    transparent
+  );
+  background-size: 158% 120%;
+  background-position: var(--lx) var(--ly);
+}
+.sf-carbon-mat {
+  position: absolute;
+  inset: 0.9%;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(47deg, #10202050 0 1px, transparent 1.1px 3px),
+    repeating-linear-gradient(
+      -43deg,
+      #1c262b78 0 2px,
+      #a0a8a628 2.1px 3.4px,
+      transparent 3.5px 5px
+    ),
+    linear-gradient(139deg, #26313a60, transparent 38%, #76818235 70%, #222e3469);
+  mask-image: linear-gradient(180deg, #0008, #0009 55%, #0004 80%, transparent);
+  opacity: 0.7;
+}
+.sf-lightcones {
+  transform: translate(calc(var(--opt-x, 0px) * 0.16), calc(var(--opt-y, 0px) * 0.08));
+}
+.sf-candle-motion {
+  transform: translate(calc(var(--opt-x, 0px) * 0.22), calc(var(--opt-y, 0px) * 0.1));
+}
+.sf-candle-motion > path:last-child {
+  animation: sf-tape 9s linear infinite;
+}
+@keyframes sf-tape {
+  to {
+    stroke-dashoffset: -18.8;
+  }
+}
+@keyframes sf-lamp {
+  45% {
+    opacity: 0.55;
+    box-shadow: 0 0 0.45cqw #82e5ac;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sf-rim-nasdaq i,
+  .sf-candle-motion > path:last-child {
+    animation: none;
+  }
+}

@@ -1,0 +1,93 @@
+.vault-settings,
+.language-control,
+.sound-controls,
+.reader-tools {
+  display: flex;
+  align-items: center;
+}
+.vault-settings {
+  gap: 9px;
+  flex-shrink: 0;
+}
+.language-control,
+.sound-controls {
+  min-height: 30px;
+  border: 1px solid #44443b;
+  border-radius: 6px;
+  background: #191b19;
+  color: #dbd9c9;
+}
+.language-control {
+  gap: 5px;
+  padding: 0 5px 0 8px;
+}
+.language-control svg {
+  color: #c9ad80;
+}
+.language-control select {
+  min-height: 28px;
+  font-size: 13px;
+  background: #191b19;
+  color: inherit;
+  cursor: pointer;
+}
+.sound-controls {
+  gap: 2px;
+  padding-right: 7px;
+}
+.sound-controls button {
+  padding: 6px;
+  color: #d8bc8d;
+  display: grid;
+  place-items: center;
+}
+.sound-controls button[aria-pressed='false'] {
+  color: #999d95;
+}
+.sound-controls input {
+  width: 50px;
+  accent-color: #d1b683;
+  height: 18px;
+}
+.reader-tools {
+  justify-self: end;
+  gap: 8px;
+}
+html[lang='en'] .profile-info h1 {
+  overflow-wrap: anywhere;
+}
+html[lang='en'] .bay-plaque {
+  padding-inline: 9px 54px;
+}
+html[lang='en'] .card-foot {
+  letter-spacing: 0.035em;
+}
+.ground-paper.mat-silver.front-face,
+.back-face.ground-paper {
+  --ink: #343832;
+  color: #343832;
+  background: #dbdacd;
+}
+.front-face.ground-paper .material-base,
+.back-face.ground-paper .back-coating {
+  background:
+    radial-gradient(ellipse at var(--lx) var(--ly), #f5f3e8b8, transparent 72%),
+    repeating-linear-gradient(0deg, #b3b5a71d 0 0.65px, transparent 0.7px 2px), #dcdbce;
+}
+.ground-paper .material-flare,
+.ground-paper .back-specular {
+  opacity: 0.09;
+  mix-blend-mode: soft-light;
+}
+.ground-paper .material-sparkle,
+.ground-paper .crystal-optics {
+  opacity: 0;
+}
+.ground-paper .material-etch {
+  opacity: 0.13;
+}
+.back-face.ground-paper .statement,
+.back-face.ground-paper .statement-value strong,
+.back-face.ground-paper .statement-account h3 {
+  color: #303831;
+}

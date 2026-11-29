@@ -1,0 +1,140 @@
+.lit-count {
+  color: #c8c7bd;
+  font-size: 13px;
+  white-space: nowrap;
+  border-right: 1px solid var(--line);
+  padding-right: 15px;
+}
+.lit-count b {
+  font: 600 14px var(--mono);
+  color: #ecc891;
+}
+.catalog-tools,
+.profile-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.catalog-tools .catalog-search {
+  flex: 1 1 14rem;
+}
+.catalog-tools .gold-button,
+.picker-tools .subtle-button {
+  white-space: nowrap;
+}
+.picker-tools {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.picker-empty {
+  color: #c2c5b9;
+  font-size: 14px;
+  padding: 15px 0;
+}
+.collection-filter button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.empty-library {
+  display: grid;
+  min-height: 230px;
+  justify-items: center;
+  align-content: center;
+  padding: 28px;
+  border: 1px solid #414139;
+  border-radius: 12px;
+  background: radial-gradient(ellipse at 50% 0%, #48402a44, transparent 70%), #161817;
+  text-align: center;
+}
+.empty-library svg {
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+.empty-library h2,
+.stop-card h2 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 600;
+}
+.empty-library p,
+.stop-card p {
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 8px 0;
+  color: #c1c2b8;
+}
+.is-unlit .catalog-card,
+.exhibit-stage.is-unlit .mounted-card {
+  filter: grayscale(1) saturate(0) brightness(0.77) contrast(0.85);
+}
+.is-unlit .catalog-actions > span {
+  color: #aaa99f;
+}
+.plain-button {
+  color: #c9c8bb;
+  padding: 7px 9px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+.plain-button:hover {
+  color: #fae3b9;
+  background: #ffffff08;
+}
+.tier-commit {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: #272820;
+  border: 1px solid #685c42;
+  border-radius: 7px;
+  padding: 9px 11px;
+  margin: 0 0 14px;
+}
+.tier-commit > div {
+  flex: 1;
+  display: grid;
+  gap: 2px;
+}
+.tier-commit strong {
+  font-size: 14px;
+  color: #f2dec0;
+}
+.tier-commit small {
+  font-size: 12px;
+  color: #c1c3b8;
+}
+.tier-commit .gold-button {
+  min-height: 32px;
+  padding: 5px 12px;
+}
+.inspection-panel .tier-commit {
+  margin: 10px 0;
+}
+.stop-card {
+  width: min(420px, 90vw);
+  padding: 25px;
+}
+.stop-card .profile-actions {
+  margin-top: 17px;
+}
+.billing-controls strong {
+  font-weight: 600;
+  color: #ebddc5;
+}
+.base-enamel {
+  position: absolute;
+  inset: 11.8% 7.9% auto;
+  height: 0.64cqw;
+  pointer-events: none;
+  background: linear-gradient(
+    95deg,
+    var(--theme) 0 9%,
+    transparent 9% 10%,
+    color-mix(in srgb, var(--theme) 72%, transparent) 10% 14%,
+    transparent 14%
+  );
+  filter: drop-shadow(0 0.12cqw 0.12cqw #22372f3b);
+}

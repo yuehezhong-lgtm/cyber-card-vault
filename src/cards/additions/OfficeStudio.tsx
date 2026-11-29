@@ -1,0 +1,5 @@
+import './OfficeWorkLife.css'
+export { Microsoft365CardArt } from './OfficeMicrosoftCardArt'
+export { AppleOneCardArt } from './OfficeAppleCardArt'
+export { CanvaCardArt } from './OfficeCanvaCardArt'
+export { DeepLCardArt } from './OfficeDeepLCardArt'

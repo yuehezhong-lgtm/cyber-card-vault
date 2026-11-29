@@ -1,0 +1,18 @@
+.ai-nacre-light {
+  transform: translate(var(--opt-x, 0px), var(--opt-y, 0px));
+  mix-blend-mode: screen;
+}
+.terminal-code-field {
+  position: absolute;
+  top: 21%;
+  left: 6%;
+  width: 88%;
+  fill: #7ac592;
+  font:
+    4px Consolas,
+    monospace;
+  letter-spacing: 0.4px;
+  opacity: calc(0.12 + var(--latent-ink, 0) * 0.65);
+  transform: translate(var(--opt-x, 0px), var(--opt-y, 0px));
+  pointer-events: none;
+}
